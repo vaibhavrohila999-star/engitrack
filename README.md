@@ -19,15 +19,24 @@
    ```
    This compiles TypeScript and outputs to the `dist` folder.
 
-4. **Deploy to a free host**
-   - **Vercel**: Connect your GitHub repository to Vercel. The `npm run build` script will run automatically.
-   - **Netlify**: Drag and drop the `dist` folder, or connect your Git repo and set the build command to `npm run build` and the publish directory to `dist`.
-   - **GitHub Pages**: Add a `homepage` field to `package.json`, then run:
-     ```bash
-     npm run build
-     npx gh-pages -d dist
-     ```
+4. **Deploy to GitHub Pages with GitHub Actions (automatic, free)**
+   - This repo has `.github/workflows/deploy.yml`. It runs `npm ci` and `npm run build`, then publishes `dist/` to GitHub Pages on every push to `main`.
+   - One-time setup:
+     1. Push the `engitrack` folder contents to a new GitHub repo. The repo root must contain `package.json` and `.github/workflows/deploy.yml`.
+     2. On GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+     3. Push to `main`. Open the **Actions** tab and wait for a green run.
+     4. Open `https://<github-username>.github.io/<repo-name>/`.
+   - Do not use `gh-pages -d dist` with this workflow. That can conflict with Actions publishing.
 
+5. **Other free hosts**
+   - **Vercel**: Connect your GitHub repo to Vercel. `npm run build` runs automatically.
+   - **Netlify**: Drag and drop `dist`, or connect your repo with build command `npm run build` and publish directory `dist`.
+
+## Why this works on GitHub Pages
+
+- `vite.config.ts` sets `base: './'`. Asset paths then work under a repo subpath like `/repo-name/`.
+- React Router uses `HashRouter`. Routes like `#/subjects` work without server rewrites.
+- `public/manifest.webmanifest`, icons, and `public/sw.js` copy to `dist/` for PWA install and offline use.
 ## Feature List
 
 All features from the project specification are implemented:
