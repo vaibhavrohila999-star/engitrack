@@ -112,3 +112,4 @@ All data is persisted in `localStorage` through the storage layer in `src/lib/st
 - The calendar grid assumes a Monday-start week and Asia/Kolkata timezone
 - No backend; all data is local to the browser
 - The build uses `tsc -b && vite build`; incremental builds are fast, but full clean builds take ~15 seconds
+# engitrack
